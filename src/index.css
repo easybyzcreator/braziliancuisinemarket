@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply font-sans;
+  color: var(--text-color, #111827);
+  background-color: #ece6db;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select {
+  @apply font-sans;
+  color: #111827; /* Force dark text for form fields */
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+  }
+}
+
+.glass {
+  @apply backdrop-blur-lg border border-white/20;
+  background-color: var(--glass-color, rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif;
+  color: var(--text-color, #111827);
+}
+
+.force-dark-headings h1,
+.force-dark-headings h2,
+.force-dark-headings h3,
+.force-dark-headings h4,
+.force-dark-headings h5,
+.force-dark-headings h6 {
+  color: #000000 !important;
+}
